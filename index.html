@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Mamer Smart Display — V18 · photos saisonnières</title>
+<title>Mamer Smart Display — V18.1 · hiver chaleureux</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif;color:#fff;background:#28313c}
@@ -82,8 +82,12 @@ var places=[
 {name:"Montréal",lat:45.502,lon:-73.567,tz:"America/Toronto",photos:photosFor("montreal")}
 ];
 function season(){
- var m=new Date().getMonth()+1;
- try{m=parseInt(new Intl.DateTimeFormat("en-US",{timeZone:places[selected].tz,month:"numeric"}).format(new Date()),10)}catch(e){}
+ var now=new Date(),m=now.getMonth()+1,day=now.getDate();
+ try{
+  m=parseInt(new Intl.DateTimeFormat("en-US",{timeZone:places[selected].tz,month:"numeric"}).format(now),10);
+  day=parseInt(new Intl.DateTimeFormat("en-US",{timeZone:places[selected].tz,day:"numeric"}).format(now),10);
+ }catch(e){}
+ if(m===11&&day>=15)return "hiver";
  if(m>=3&&m<=5)return "printemps";
  if(m>=6&&m<=8)return "ete";
  if(m>=9&&m<=11)return "automne";
